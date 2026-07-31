@@ -1,0 +1,8 @@
+node_modules/
+workspace/database/*
+!workspace/database/.gitkeep
+.env
+.env*
+.mastra/
+src/mastra/public/*
+!src/mastra/public/.gitkeep
