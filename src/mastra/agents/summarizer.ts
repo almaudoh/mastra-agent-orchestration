@@ -1,18 +1,18 @@
 import { Agent } from '@mastra/core/agent';
-import { LibSQLStore } from '@mastra/libsql';
+// import { LibSQLStore } from '@mastra/libsql';
 import { Memory } from '@mastra/memory';
 import { fetchPageTool } from '../tools/fetchPage.ts';
 import { ragQueryTool } from '../tools/ragQuery.ts';
 import { saveSummaryTool } from '../tools/saveSummary.ts';
 import { getDbPath } from '../utils.ts';
 
-const memory = new Memory({
-	storage: new LibSQLStore({ id: 'memory-store', url: `file:${getDbPath()}/memory.db` }),
-	options: {
-		lastMessages: 20,
-		semanticRecall: false,
-	},
-});
+// const memory = new Memory({
+// 	storage: new LibSQLStore({ id: 'memory-store', url: `file:${getDbPath()}/memory.db` }),
+// 	options: {
+// 		lastMessages: 20,
+// 		semanticRecall: false,
+// 	},
+// });
 
 export const summarizerAgent = new Agent({
 	id: 'summarizer',
@@ -39,5 +39,5 @@ export const summarizerAgent = new Agent({
 		saveSummaryTool,
 		ragQueryTool,
 	},
-	memory,
+	// memory,
 });

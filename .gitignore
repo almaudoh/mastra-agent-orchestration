@@ -6,3 +6,4 @@ workspace/database/*
 .mastra/
 src/mastra/public/*
 !src/mastra/public/.gitkeep
+langfuse/

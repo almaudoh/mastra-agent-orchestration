@@ -1,15 +1,15 @@
 import { Agent } from '@mastra/core/agent';
 import { Memory } from '@mastra/memory';
 import { generalAgent } from './general';
-import { ragAgent } from './rag';
+// import { ragAgent } from './rag';
 import { summarizerAgent } from './summarizer';
-import { LibSQLStore } from '@mastra/libsql';
+// import { LibSQLStore } from '@mastra/libsql';
 import { getDbPath } from '../utils';
 
 export const createRouterAgent = () => {
     const agentList = [
         generalAgent,
-        ragAgent,
+        // ragAgent,
         summarizerAgent,
     ];
     return new Agent({
@@ -22,9 +22,9 @@ export const createRouterAgent = () => {
             ${ agentList.map((agent: Agent) => `${agent.id}: ${agent.getDescription()}\n`)}\n
             Call the correct one to carry out the task as appropriate.
         `,
-        agents: { generalAgent, ragAgent, summarizerAgent },
-        memory: new Memory({
-            storage: new LibSQLStore({ id: 'storage', url: `file:${getDbPath()}/vectors.db` })
-        })
+        agents: { generalAgent, summarizerAgent },
+        // memory: new Memory({
+        //     storage: new LibSQLStore({ id: 'storage', url: `file:${getDbPath()}/vectors.db` })
+        // })
     });
 }
